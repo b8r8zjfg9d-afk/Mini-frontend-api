@@ -18,21 +18,39 @@ function showMessage(element, message, type = "") {
 }
 
 function createPostElement(post) {
+
   const item = document.createElement("li");
+
   item.className = "post-card";
 
   const heading = document.createElement("h3");
+
   heading.textContent = post.title;
 
   const paragraph = document.createElement("p");
+
   paragraph.textContent = post.body;
 
   const meta = document.createElement("span");
+
   meta.className = "post-meta";
+
   meta.textContent = `Postare #${post.id} · Utilizator ${post.userId}`;
 
-  item.append(heading, paragraph, meta);
+  const deleteButton = document.createElement("button");
+
+  deleteButton.type = "button";
+
+  deleteButton.className = "delete-button";
+
+  deleteButton.dataset.id = post.id;
+
+  deleteButton.textContent = "Șterge";
+
+  item.append(heading, paragraph, meta, deleteButton);
+
   return item;
+
 }
 
 function renderPosts(items) {
@@ -121,10 +139,16 @@ async function createPost(event) {
 }
 
 function handleListClick(event) {
-  // Delegarea evenimentelor: gestionăm clickurile pe lista părinte.
-  // Cardurile nu au momentan butoane; filtrarea este realizată mai jos.
-  if (event.target.closest("button")) {
-    return;
+
+  const button = event.target.closest(".delete-button");
+
+  if (!button) return;
+
+  const postId = Number(button.dataset.id);
+
+  posts = posts.filter(post => post.id !== postId);
+
+  renderPosts();
   }
 }
 
