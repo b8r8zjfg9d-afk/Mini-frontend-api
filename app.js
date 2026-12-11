@@ -142,26 +142,42 @@ function handleListClick(event) {
 
   const button = event.target.closest(".delete-button");
 
-  if (!button) return;
+  if (!button || !postList.contains(button)) return;
 
   const postId = Number(button.dataset.id);
 
   posts = posts.filter(post => post.id !== postId);
 
-  renderPosts();
-  }
+  renderPosts(posts);
+
 }
 
 function filterPosts() {
+
   const query = searchInput.value.trim().toLowerCase();
+
   const filteredPosts = posts.filter((post) =>
+
     post.title.toLowerCase().includes(query)
+
   );
+
   renderPosts(filteredPosts);
+
 }
 
 postForm.addEventListener("submit", createPost);
-searchInput.addEventListener("input", filterPosts);
+
 postList.addEventListener("click", handleListClick);
+
+document.addEventListener("input", (event) => {
+
+  if (event.target.matches("#search")) {
+
+    filterPosts();
+
+  }
+
+});
 
 loadPosts();
